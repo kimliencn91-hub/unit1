@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bé Học Tiếng Trung Thật Vui!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Patrick Hand & Quicksand cho giao diện trẻ em -->
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #f0fdf4; /* mint green light */
+      background-image: radial-gradient(#bbf7d0 1.5px, transparent 1.5px), radial-gradient(#bbf7d0 1.5px, #f0fdf4 1.5px);
+      background-size: 30px 30px;
+      background-position: 0 0, 15px 15px;
+    }
+    .kids-title {
+      font-family: 'Patrick Hand', cursive;
+    }
+    .pop-in {
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .bounce-slow {
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .star-spin {
+      animation: starSpin 1s ease-out;
+    }
+    @keyframes starSpin {
+      0% { transform: scale(0) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+    #illustration-container svg {
+      width: auto;
+      height: 75px;
+    }
+    @media (min-width: 768px) {
+      #illustration-container svg {
+        height: 110px;
+      }
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col items-center justify-between p-2 md:p-6 text-gray-800 overflow-hidden">
+
+  <!-- Header & Thanh điểm số -->
+  <header class="w-full max-w-2xl bg-white rounded-2xl p-2 md:p-4 shadow-md border-2 md:border-4 border-yellow-300 flex items-center justify-between gap-2 flex-shrink-0">
+    <div class="flex items-center gap-2">
+      <!-- Mascot Đáng yêu -->
+      <div class="w-10 h-10 bg-pink-100 rounded-full flex items-center justify-center border border-pink-300 bounce-slow flex-shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-pink-500">
+          <path d="M11.645 20.91l-.007-.003-.003-.001a11.4 11.4 0 01-1.107-.577 17.917 17.917 0 01-5.468-5.108C3.58 12.22 3 10.367 3 8.5 3 5.385 5.585 3 8.5 3c1.62 0 3.082.887 3.848 2.304.766-1.417 2.228-2.304 3.848-2.304 2.915 0 5.5 2.385 5.5 5.5 0 1.867-.58 3.72-2.062 5.722a17.916 17.916 0 01-5.467 5.107 11.4 11.4 0 01-1.107.577l-.004.001-.003.001-.007.003-.003.001z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="kids-title text-base md:text-2xl text-pink-500 font-bold tracking-wider leading-tight">Học Tiếng Trung Thật Vui!</h1>
+        <p class="text-[10px] md:text-xs text-gray-400 font-bold leading-none">Thế giới ngôn ngữ kỳ diệu 🌟</p>
+      </div>
+    </div>
+
+    <!-- Bộ đếm sao -->
+    <div class="flex items-center gap-1.5 bg-yellow-100 px-3 py-1 rounded-full border border-yellow-400 flex-shrink-0">
+      <span class="text-base">⭐</span>
+      <span id="star-count" class="text-sm md:text-xl font-black text-yellow-700 leading-none">0</span>
+    </div>
+  </header>
+
+  <!-- Khung câu hỏi chính -->
+  <main class="w-full max-w-2xl bg-white rounded-2xl p-3.5 md:p-6 my-2 shadow-lg border-2 md:border-4 border-blue-300 relative flex-1 flex flex-col justify-between overflow-hidden">
+    
+    <!-- Thanh tiến trình & Đồng hồ bấm giờ -->
+    <div class="flex items-center justify-between mb-3 flex-shrink-0">
+      <div class="flex-1 mr-3">
+        <div class="flex justify-between text-[10px] md:text-xs font-bold text-blue-500 mb-0.5">
+          <span id="question-index-label">Câu hỏi 1 / 8</span>
+          <span id="score-percentage">Tiến độ: 0%</span>
+        </div>
+        <div class="w-full bg-blue-100 rounded-full h-2 border border-blue-200 overflow-hidden">
+          <div id="progress-bar" class="bg-blue-400 h-full rounded-full transition-all duration-500" style="width: 12.5%"></div>
+        </div>
+      </div>
+      
+      <!-- Đồng hồ đếm giờ -->
+      <div class="flex items-center gap-1 bg-red-50 border border-red-300 rounded-xl px-2 py-0.5 text-red-600 font-bold flex-shrink-0 text-xs md:text-base">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 md:w-5 md:h-5 animate-pulse">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="timer-display" class="text-xs md:text-lg">15s</span>
+      </div>
+    </div>
+
+    <!-- Câu hỏi & Hình minh họa -->
+    <div class="pop-in flex-1 flex flex-col justify-center overflow-hidden">
+      <!-- Hình vẽ sinh động (SVG) thay đổi theo câu hỏi -->
+      <div class="w-full flex justify-center mb-3 flex-shrink-0" id="illustration-container">
+        <!-- SVG sẽ được chèn động ở đây -->
+      </div>
+
+      <h2 id="question-text" class="text-sm md:text-lg font-bold text-center text-purple-700 mb-3.5 leading-snug flex-shrink-0">
+        Đang tải câu hỏi...
+      </h2>
+
+      <!-- Các đáp án chọn lựa -->
+      <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-4 flex-1 overflow-y-auto">
+        <!-- Các nút đáp án sẽ render ở đây -->
+      </div>
+    </div>
+
+    <!-- Hướng dẫn dưới chân -->
+    <div class="mt-3 pt-2 border-t border-dashed border-gray-100 flex justify-between items-center text-[10px] text-gray-400 font-bold flex-shrink-0">
+      <span>Click thật nhanh để nhận Sao nhé!</span>
+      <span class="text-blue-400">Cơ hội thử lại luôn sẵn sàng 💪</span>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-2xl text-center py-1 text-[10px] text-gray-400 font-medium flex-shrink-0">
+    Bé Học Tiếng Trung © 2026 • Thiết kế dành cho các bé yêu!
+  </footer>
+
+  <!-- MODAL: Cảnh báo khi trả lời SAI (Yêu cầu trả lời lại) -->
+  <div id="warning-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-4 md:p-6 border-4 md:border-8 border-red-400 shadow-2xl text-center transform scale-95 transition-transform duration-300">
+      <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-3 border-2 border-red-300 animate-bounce">
+        <span class="text-3xl">🦉</span>
+      </div>
+      <h3 class="kids-title text-xl font-bold text-red-600 mb-1">Chưa chính xác rồi bé ơi!</h3>
+      <p id="error-feedback" class="text-gray-600 font-bold mb-4 text-xs">
+        Đừng nản chí nhé! Hãy cùng suy nghĩ lại một chút nào...
+      </p>
+      
+      <!-- Gợi ý nhỏ cho bé -->
+      <div class="bg-yellow-50 border border-dashed border-yellow-300 rounded-xl p-2.5 mb-4 text-left">
+        <p class="text-[10px] text-yellow-700 font-bold">💡 Gợi ý cho bé:</p>
+        <p id="hint-text" class="text-xs text-gray-600 mt-0.5 font-medium">Bạn có muốn nghe thử lại từ này?</p>
+      </div>
+
+      <button id="retry-btn" class="w-full bg-red-500 hover:bg-red-600 text-white font-black text-base py-2.5 px-4 rounded-xl shadow-md transform active:scale-95 transition-all border-b-4 border-red-700">
+        💪 Bé Thử Lại Lần Nữa!
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: Chúc mừng hoàn thành bài học -->
+  <div id="congrats-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 md:p-8 border-4 md:border-8 border-yellow-400 shadow-2xl text-center relative overflow-hidden">
+      </div>
+      
+      <h3 class="kids-title text-3xl md:text-4xl font-black text-yellow-600 mb-2">BÉ QUÁ XUẤT SẮC!</h3>
+      <p class="text-gray-600 font-bold mb-6 text-sm">Bé đã xuất sắc hoàn thành tất cả các thử thách Tiếng Trung giao tiếp!</p>
+      
+      <!-- Bảng thành tích -->
+      <div class="bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-6">
+        <p class="text-xs text-amber-800 font-bold uppercase tracking-wider mb-2">Thành tích của bé</p>
+        <div class="flex justify-around items-center">
+          <div>
+            <span class="block text-3xl font-black text-amber-600" id="final-stars">0</span>
+            <span class="text-xs font-bold text-gray-500">Sao đạt được</span>
+          </div>
+          <div class="w-px h-10 bg-amber-200"></div>
+          <div>
+            <span class="block text-3xl font-black text-blue-600" id="final-accuracy">100%</span>
+            <span class="text-xs font-bold text-gray-500">Tỉ lệ chính xác</span>
+          </div>
+        </div>
+      </div>
+
+      <p id="praise-text" class="text-pink-500 font-black text-lg mb-6">🏆 Bé là một thiên tài ngôn ngữ thực thụ!</p>
+
+      <button id="restart-btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-black text-lg py-4 px-6 rounded-2xl shadow-lg transform active:scale-95 transition-all border-b-4 border-green-700">
+        🔄 Chơi Lại Từ Đầu Vẫn Vui!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Dữ liệu câu hỏi đầy đủ (Đã cập nhật Pinyin chuẩn có thanh điệu)
+    const questions = [
+      {
+        id: 1,
+        question: "Khi gặp một người bạn mới ở trường, em sẽ dùng từ nào để chào bạn ấy?",
+        options: [
+          { text: "没关系 (Méi guānxi)", isCorrect: false },
+          { text: "你好 (Nǐhǎo)", isCorrect: true },
+          { text: "对不起 (Duìbuqǐ)", isCorrect: false },
+          { text: "再见 (Zàijiàn)", isCorrect: false }
+        ],
+        hint: "Hãy bắt đầu bằng một lời chào thân thiện nhất với bạn mới 'Nǐhǎo' nhé!",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="25" fill="#fbcfe8" stroke="#f472b6" stroke-width="3"/>
+          <circle cx="140" cy="60" r="25" fill="#bfdbfe" stroke="#60a5fa" stroke-width="3"/>
+          <path d="M50 55 A 2 2 0 1 1 50 56 Z" fill="#374151" stroke="#374151" stroke-width="2"/>
+          <path d="M70 55 A 2 2 0 1 1 70 56 Z" fill="#374151" stroke="#374151" stroke-width="2"/>
+          <path d="M55 70 Q 60 75 65 70" stroke="#374151" stroke-width="2" fill="none"/>
+          <path d="M130 55 A 2 2 0 1 1 130 56 Z" fill="#374151" stroke="#374151" stroke-width="2"/>
+          <path d="M150 55 A 2 2 0 1 1 150 56 Z" fill="#374151" stroke="#374151" stroke-width="2"/>
+          <path d="M135 70 Q 140 75 145 70" stroke="#374151" stroke-width="2" fill="none"/>
+          <!-- Wave Hands -->
+          <path d="M75 75 Q 85 65 95 72" stroke="#f472b6" stroke-width="3" stroke-linecap="round" fill="none" class="animate-bounce"/>
+        </svg>`
+      },
+      {
+        id: 2,
+        question: "Để thể hiện sự kính trọng khi chào thầy cô giáo hoặc ông bà, em nên dùng từ nào?",
+        options: [
+          { text: "再见 (Zàijiàn)", isCorrect: false },
+          { text: "你们好 (Nǐmen hǎo)", isCorrect: false },
+          { text: "您好 (Nínhǎo)", isCorrect: true },
+          { text: "你好 (Nǐ hǎo)", isCorrect: false }
+        ],
+        hint: "Để bày tỏ sự tôn kính với người lớn tuổi hoặc thầy cô, ta dùng từ bắt đầu bằng chữ 'Ngài/Quý vị' (您 - Nín) ghép với 'hǎo' nhé!",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="40" r="20" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
+          <path d="M90 35 A 2 2 0 1 1 90 36 Z" fill="#374151" stroke="#374151" stroke-width="2"/>
+          <path d="M110 35 A 2 2 0 1 1 110 36 Z" fill="#374151" stroke="#374151" stroke-width="2"/>
+          <path d="M95 50 Q 100 55 105 50" stroke="#374151" stroke-width="2" fill="none"/>
+          <!-- Kính lúp / Kính lão của Thầy cô / Ông bà -->
+          <path d="M85 35 H 115" stroke="#854d0e" stroke-width="1.5"/>
+          <circle cx="90" cy="35" r="4" stroke="#854d0e" stroke-width="1.5" fill="none"/>
+          <circle cx="110" cy="35" r="4" stroke="#854d0e" stroke-width="1.5" fill="none"/>
+          <!-- Cúi đầu chào -->
+          <path d="M100 60 L 100 100 M 100 70 L 80 85 M 100 70 L 120 85" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 3,
+        question: "Khi bước vào lớp học và muốn chào một nhóm gồm nhiều bạn học cùng lúc, em sẽ nói gì?",
+        options: [
+          { text: "对不起 (Duìbuqǐ)", isCorrect: false },
+          { text: "您好 (Nínhǎo)", isCorrect: false },
+          { text: "你们好 (Nǐmen hǎo)", isCorrect: true },
+          { text: "再见 (Zàijiàn)", isCorrect: false }
+        ],
+        hint: "Khi chào số nhiều (các bạn học), chúng mình dùng từ 'các cậu/các bạn' (你们 - Nǐmen) ghép với từ chào 'hǎo' nhé!",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="65" r="15" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <circle cx="100" cy="55" r="18" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+          <circle cx="140" cy="65" r="15" fill="#fbcfe8" stroke="#db2777" stroke-width="2"/>
+          <path d="M90 90 L 110 90" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 4,
+        question: "Sau khi tiếng trống tan trường vang lên, em chuẩn bị ra về và muốn chào tạm biệt các bạn, em sẽ nói:",
+        options: [
+          { text: "你好 (Nǐ hǎo)", isCorrect: false },
+          { text: "没关系 (Méi guānxi)", isCorrect: false },
+          { text: "再见 (Zàijiàn)", isCorrect: true },
+          { text: "对不起 (Duìbuqǐ)", isCorrect: false }
+        ],
+        hint: "Hẹn gặp lại các bạn vào ngày mai nhé! Từ tiếng Trung nghĩa là Tạm biệt chính là 'Zàijiàn' (再见).",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cổng trường -->
+          <rect x="50" y="30" width="100" height="70" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>
+          <path d="M50 60 H 150" stroke="#e2e8f0" stroke-width="2"/>
+          <!-- Chiếc balo nhỏ bé -->
+          <rect x="85" y="60" width="30" height="35" rx="5" fill="#f43f5e" stroke="#be123c" stroke-width="2"/>
+          <path d="M90 60 Q 100 50 110 60" stroke="#be123c" stroke-width="2" fill="none"/>
+        </svg>`
+      },
+      {
+        id: 5,
+        question: "Nếu vô tình làm rơi chiếc bút chì của bạn bên cạnh xuống đất, em nên nói câu nào ngay lập tức?",
+        options: [
+          { text: "对不起! (Duìbuqǐ!)", isCorrect: true },
+          { text: "再见 (Zàijiàn)", isCorrect: false },
+          { text: "没关系! (Méi guānxi!)", isCorrect: false },
+          { text: "你们好 (Nǐmen hǎo)", isCorrect: false }
+        ],
+        hint: "Khi mình làm một việc có lỗi nhỏ với bạn khác, mình cần chân thành nói lời xin lỗi 'Duìbuqǐ!' nhé.",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bút chì gãy đôi -->
+          <path d="M40 70 L 90 40" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/>
+          <path d="M110 40 L 160 70" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="100" cy="55" r="12" fill="#ef4444" opacity="0.3"/>
+          <!-- Khuôn mặt hối lỗi -->
+          <circle cx="100" cy="95" r="15" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+          <path d="M96 92 Q 100 95 104 92" stroke="#374151" stroke-width="2" fill="none"/>
+        </svg>`
+      },
+      {
+        id: 6,
+        question: "Khi bạn của em nói 'Xin lỗi!' (对不起!) vì đã lỡ làm bẩn trang vở của em, em nên đáp lại thế nào để bạn bớt lo lắng?",
+        options: [
+          { text: "没关系! (Méi guānxi!)", isCorrect: true },
+          { text: "你好 (Nǐ hǎo)", isCorrect: false },
+          { text: "您好 (Nínhǎo)", isCorrect: false },
+          { text: "再见 (Zàijiàn)", isCorrect: false }
+        ],
+        hint: "Để thể hiện sự bao dung, lịch sự đáp lại lời xin lỗi, ta nói câu mang nghĩa 'Không có gì/Không sao đâu' là 'Méi guānxi!' nha.",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Hai tay bắt lấy nhau tạo sự hòa giải -->
+          <circle cx="70" cy="60" r="25" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+          <circle cx="130" cy="60" r="25" fill="#dcfce7" stroke="#22c55e" stroke-width="2"/>
+          <!-- Mặt cười vui vẻ -->
+          <path d="M100 40 Q 100 80 100 80" stroke="#22c55e" stroke-width="4" stroke-linecap="round" opacity="0.2"/>
+          <path d="M85 60 Q 100 75 115 60" stroke="#15803d" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>`
+      },
+      {
+        id: 7,
+        question: "Nghĩa tiếng Việt chính xác của từ '再见 (Zàijiàn)' là gì?",
+        options: [
+          { text: "Tạm biệt", isCorrect: true },
+          { text: "Xin lỗi", isCorrect: false },
+          { text: "Chào bạn", isCorrect: false },
+          { text: "Không sao đâu", isCorrect: false }
+        ],
+        hint: "Zàijiàn (再见): 'Tái' là lặp lại, 'Kiến' là gặp. Có nghĩa là Hẹn gặp lại hoặc Tạm biệt!",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Chiếc máy bay giấy bay lượn -->
+          <path d="M50 80 L 140 30 L 100 90 L 90 70 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>
+          <path d="M90 70 L 140 30" stroke="#2563eb" stroke-width="2"/>
+          <path d="M60 95 Q 100 85 140 100" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="2" fill="none"/>
+        </svg>`
+      },
+      {
+        id: 8,
+        question: "Hãy chọn cặp câu đối thoại phù hợp nhất khi một bạn nhỏ vô tình làm đổ nước lên bàn học của bạn khác và được bạn ấy tha lỗi:",
+        options: [
+          { text: "A:对不起!(Duìbuqǐ!)-B:再见(Zàijiàn)", isCorrect: false },
+          { text: "A:对不起!(Duìbuqǐ!)-B:没关系!(Méi guānxi!)", isCorrect: true },
+          { text: "A:你好(Nǐhǎo)-B:再见(Zàijiàn)", isCorrect: false },
+          { text: "A:您好(Nínhǎo)-B:你们好(Nǐmen hǎo)", isCorrect: false }
+        ],
+        hint: "Một bên nói lời Xin lỗi thành khẩn 'Duìbuqǐ!' và bên còn lại vui vẻ trả lời Không sao đâu 'Méi guānxi!'.",
+        illustration: `<svg viewBox="0 0 200 120" class="w-48 h-28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cốc nước đổ nhẹ và giọt nước lấp lánh -->
+          <rect x="50" y="70" width="30" height="40" rx="3" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2" transform="rotate(-45 50 70)"/>
+          <path d="M90 85 Q 110 80 130 90" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Hai chú gấu bông dễ thương -->
+          <circle cx="150" cy="50" r="15" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+          <path d="M145 47 A 1 1 0 1 1 145 48 Z" fill="#000"/>
+          <path d="M155 47 A 1 1 0 1 1 155 48 Z" fill="#000"/>
+          <path d="M147 55 Q 150 58 153 55" stroke="#ea580c" stroke-width="2" fill="none"/>
+        </svg>`
+      }
+    ];
+
+    // Khởi tạo Audio Context cho hiệu ứng âm thanh sống động của bé
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    // Phát âm thanh đúng (Ting ting)
+    function playSuccessSound() {
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      
+      osc1.type = 'sine';
+      osc2.type = 'sine';
+      
+      osc1.frequency.setValueAtTime(523.25, now); // C5
+      osc1.frequency.setValueAtTime(659.25, now + 0.1); // E5
+      
+      osc2.frequency.setValueAtTime(783.99, now + 0.15); // G5
+      osc2.frequency.setValueAtTime(1046.50, now + 0.25); // C6
+      
+      gainNode.gain.setValueAtTime(0.15, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+      
+      osc1.connect(gainNode);
+      osc2.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      
+      osc1.start(now);
+      osc2.start(now + 0.1);
+      osc1.stop(now + 0.6);
+      osc2.stop(now + 0.6);
+    }
+
+    // Phát âm thanh sai (U uông)
+    function playFailSound() {
+      initAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      
+      const osc = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now); // A3
+      osc.frequency.linearRampToValueAtTime(130.81, now + 0.4); // C3
+      
+      gainNode.gain.setValueAtTime(0.2, now);
+      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+      
+      osc.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      
+      osc.start(now);
+      osc.stop(now + 0.5);
+    }
+
+    // State của ứng dụng
+    let currentQuestionIndex = 0;
+    let starsEarned = 0;
+    let totalAttempts = 0; // Đếm tổng số lần click chọn (để tính tỉ lệ chính xác)
+    let isSecondAttempt = false; // Đang ở cơ hội trả lời lần thứ 2 của câu hỏi hiện tại
+    let timerInterval = null;
+    let timeLeft = 15; // 15 giây cho mỗi câu hỏi
+
+    // Các thành phần DOM chính
+    const questionTextEl = document.getElementById("question-text");
+    const optionsContainerEl = document.getElementById("options-container");
+    const illustrationContainerEl = document.getElementById("illustration-container");
+    const questionIndexLabelEl = document.getElementById("question-index-label");
+    const scorePercentageEl = document.getElementById("score-percentage");
+    const progressBarEl = document.getElementById("progress-bar");
+    const timerDisplayEl = document.getElementById("timer-display");
+    const starCountEl = document.getElementById("star-count");
+
+    // Modal DOMs
+    const warningModal = document.getElementById("warning-modal");
+    const errorFeedbackEl = document.getElementById("error-feedback");
+    const hintTextEl = document.getElementById("hint-text");
+    const retryBtn = document.getElementById("retry-btn");
+
+    const congratsModal = document.getElementById("congrats-modal");
+    const finalStarsEl = document.getElementById("final-stars");
+    const finalAccuracyEl = document.getElementById("final-accuracy");
+    const praiseTextEl = document.getElementById("praise-text");
+    const restartBtn = document.getElementById("restart-btn");
+
+    // Bắt đầu đếm ngược thời gian cho câu hỏi hiện tại
+    function startTimer() {
+      clearInterval(timerInterval);
+      timeLeft = 15;
+      timerDisplayEl.textContent = `${timeLeft}s`;
+      timerDisplayEl.parentElement.classList.remove("bg-red-200", "scale-110");
+      timerDisplayEl.parentElement.classList.add("bg-red-50");
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerDisplayEl.textContent = `${timeLeft}s`;
+
+        // Cảnh báo khi thời gian sắp hết (dưới 5 giây)
+        if (timeLeft <= 5) {
+          timerDisplayEl.parentElement.classList.remove("bg-red-50");
+          timerDisplayEl.parentElement.classList.add("bg-red-200", "scale-110", "transition-all");
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    // Khi hết thời gian mà chưa chọn
+    function handleTimeOut() {
+      playFailSound();
+      totalAttempts++;
+      // Coi như là sai, kích hoạt modal thông báo "Hết giờ" và yêu cầu thử lại
+      errorFeedbackEl.textContent = "⏱️ Hết thời gian mất rồi bé ơi!";
+      hintTextEl.textContent = questions[currentQuestionIndex].hint;
+      
+      // Nếu đã là lượt thứ 2, cho qua câu tiếp theo
+      if (isSecondAttempt) {
+        retryBtn.textContent = "👉 Xem Câu Tiếp Theo";
+        retryBtn.onclick = () => {
+          hideModal(warningModal);
+          goToNextQuestion();
+        };
+      } else {
+        isSecondAttempt = true;
+        retryBtn.textContent = "💪 Bé Thử Lại Lần Nữa!";
+        retryBtn.onclick = () => {
+          hideModal(warningModal);
+          startTimer(); // Khởi động lại đếm giờ cho bé làm lại
+        };
+      }
+      showModal(warningModal);
+    }
+
+    // Hiển thị nội dung câu hỏi
+    function renderQuestion() {
+      const currentQuestion = questions[currentQuestionIndex];
+      
+      // Đặt lại trạng thái lượt thứ 2 về false khi chuyển câu hỏi mới
+      isSecondAttempt = false;
+
+      // Cập nhật nhãn và thanh tiến trình
+      const totalQuestions = questions.length;
+      questionIndexLabelEl.textContent = `Câu hỏi ${currentQuestionIndex + 1} / ${totalQuestions}`;
+      const progressPercent = ((currentQuestionIndex + 1) / totalQuestions) * 100;
+      progressBarEl.style.width = `${progressPercent}%`;
+      scorePercentageEl.textContent = `Tiến độ: ${Math.round(progressPercent)}%`;
+
+      // Render hình minh họa SVG dễ thương
+      illustrationContainerEl.innerHTML = currentQuestion.illustration;
+
+      // Render văn bản câu hỏi
+      questionTextEl.textContent = currentQuestion.question;
+
+      // Xóa và tạo lại các nút lựa chọn
+      optionsContainerEl.innerHTML = "";
+      
+      currentQuestion.options.forEach((opt, idx) => {
+        const button = document.createElement("button");
+        button.className = "w-full bg-white hover:bg-amber-50 text-gray-700 font-bold py-2 md:py-3 px-3 md:px-5 rounded-xl md:rounded-2xl border-2 md:border-4 border-amber-200 shadow-sm hover:border-amber-400 transition-all text-left text-xs md:text-base flex items-center gap-2 md:gap-4 transform active:scale-95 flex-shrink-0";
+        
+        // Ký tự đầu đĩa cho ngộ nghĩnh (A, B, C, D)
+        const alpha = ["A", "B", "C", "D"];
+        
+        button.innerHTML = `
+          <span class="w-6 h-6 md:w-8 md:h-8 bg-amber-100 rounded-full flex items-center justify-center border border-amber-300 text-amber-700 text-xs md:text-sm font-extrabold flex-shrink-0">
+            ${alpha[idx]}
+          </span>
+          <span class="flex-1 leading-snug">${opt.text}</span>
+        `;
+
+        button.addEventListener("click", () => {
+          handleAnswerSelection(opt, button);
+        });
+
+        optionsContainerEl.appendChild(button);
+      });
+
+      // Bắt đầu đếm giờ
+      startTimer();
+    }
+
+    // Xử lý khi bé lựa chọn đáp án
+    function handleAnswerSelection(option, buttonElement) {
+      clearInterval(timerInterval);
+      totalAttempts++;
+
+      if (option.isCorrect) {
+        // TRẢ LỜI ĐÚNG!
+        playSuccessSound();
+        
+        // Đổi màu nút sang màu xanh rạng rỡ
+        buttonElement.classList.remove("border-amber-200", "hover:border-amber-400", "bg-white");
+        buttonElement.classList.add("border-green-400", "bg-green-100", "text-green-800");
+        
+        // Thêm ngôi sao may mắn lấp lánh nếu đúng ngay từ lần đầu hoặc kể cả lần 2 (Động viên bé)
+        if (!isSecondAttempt) {
+          starsEarned++;
+          updateStarsUI();
+        } else {
+          // Thử lại đúng vẫn thưởng nửa điểm hoặc khích lệ tặng sao!
+          starsEarned++;
+          updateStarsUI();
+        }
+
+        // Tạo hiệu ứng lấp lánh nhỏ ở nút
+        const starEmoji = document.createElement("span");
+        starEmoji.className = "text-2xl animate-ping absolute right-4";
+        starEmoji.textContent = "⭐";
+        buttonElement.appendChild(starEmoji);
+
+        // Vô hiệu hóa tất cả các nút để tránh click thêm
+        disableAllOptions();
+
+        // Chờ 1.5 giây rồi chuyển câu mới
+        setTimeout(() => {
+          goToNextQuestion();
+        }, 1500);
+
+      } else {
+        // TRẢ LỜI SAI!
+        playFailSound();
+        
+        // Đổi màu nút bị chọn sai sang màu đỏ nhẹ
+        buttonElement.classList.remove("border-amber-200", "hover:border-amber-400", "bg-white");
+        buttonElement.classList.add("border-red-300", "bg-red-50", "text-red-500", "line-through");
+
+        // Chuẩn bị nội dung cảnh báo cho modal
+        errorFeedbackEl.textContent = `❌ Đáp án "${option.text.split('(')[0].trim()}" chưa đúng mất rồi bé yêu ơi!`;
+        hintTextEl.textContent = questions[currentQuestionIndex].hint;
+
+        if (!isSecondAttempt) {
+          // CHƯA TRẢ LỜI LẦN 2: Cho phép bé trả lời lại một lần nữa!
+          isSecondAttempt = true;
+          
+          retryBtn.textContent = "💪 Bé Thử Lại Lần Nữa!";
+          retryBtn.onclick = () => {
+            hideModal(warningModal);
+            // Khôi phục đồng hồ và cho bé lựa chọn lại
+            startTimer();
+          };
+        } else {
+          // ĐÃ LÀ LẦN 2 RỒI: Cho qua câu hỏi để bé không bị chán nản
+          disableAllOptions();
+          retryBtn.textContent = "👉 Học Tiếp Câu Khác Nào";
+          retryBtn.onclick = () => {
+            hideModal(warningModal);
+            goToNextQuestion();
+          };
+        }
+
+        // Hiện modal thông báo
+        showModal(warningModal);
+      }
+    }
+
+    // Vô hiệu hóa tất cả lựa chọn
+    function disableAllOptions() {
+      const buttons = optionsContainerEl.querySelectorAll("button");
+      buttons.forEach(btn => btn.disabled = true);
+    }
+
+    // Chuyển sang câu hỏi kế tiếp hoặc kết thúc bài học
+    function goToNextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    // Kết thúc và thống kê điểm số
+    function finishGame() {
+      clearInterval(timerInterval);
+      
+      // Tính độ chính xác theo phần trăm
+      const idealClicks = questions.length;
+      let accuracy = Math.round((idealClicks / totalAttempts) * 100);
+      if (accuracy > 100) accuracy = 100;
+      if (accuracy < 10) accuracy = 10; // Đảm bảo không quá thấp tội nghiệp bé
+
+      finalStarsEl.textContent = starsEarned;
+      finalAccuracyEl.textContent = `${accuracy}%`;
+
+      // Đưa ra lời khen theo số sao
+      if (starsEarned === questions.length) {
+        praiseTextEl.textContent = "🏆 Hoàn hảo luôn! Bé xứng đáng nhận danh hiệu 'Trạng Nguyên Tiếng Trung'!";
+      } else if (starsEarned >= 6) {
+        praiseTextEl.textContent = "🎉 Bé siêu quá! Hầu hết các câu hỏi đều vượt qua dễ dàng!";
+      } else {
+        praiseTextEl.textContent = "🌻 Bé rất có cố gắng! Hãy luyện tập thêm một lần nữa để lấy đủ sao nhé!";
+      }
+
+      showModal(congratsModal);
+    }
+
+    // Cập nhật hiển thị số Sao tích lũy trên Header
+    function updateStarsUI() {
+      starCountEl.textContent = starsEarned;
+      starCountEl.parentElement.classList.add("scale-125", "bg-yellow-200");
+      setTimeout(() => {
+        starCountEl.parentElement.classList.remove("scale-125", "bg-yellow-200");
+      }, 500);
+    }
+
+    // Điều khiển Modal helper
+    function showModal(modalEl) {
+      modalEl.classList.remove("hidden");
+      const dialog = modalEl.firstElementChild;
+      dialog.classList.remove("scale-95");
+      dialog.classList.add("scale-100");
+    }
+
+    function hideModal(modalEl) {
+      const dialog = modalEl.firstElementChild;
+      dialog.classList.remove("scale-100");
+      dialog.classList.add("scale-95");
+      setTimeout(() => {
+        modalEl.classList.add("hidden");
+      }, 150);
+    }
+
+    // Chơi lại từ đầu
+    restartBtn.addEventListener("click", () => {
+      currentQuestionIndex = 0;
+      starsEarned = 0;
+      totalAttempts = 0;
+      isSecondAttempt = false;
+      updateStarsUI();
+      hideModal(congratsModal);
+      renderQuestion();
+    });
+
+    // Tự động chạy khi tải trang xong
+    window.onload = function() {
+      renderQuestion();
+    };
+  </script>
+</body>
+</html>
